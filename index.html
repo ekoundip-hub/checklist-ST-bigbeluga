@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0e14" />
+<title>Pre-Entry Checklist — XAUUSD</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --panel:#11151c;
+    --card:#151b24;
+    --card-active:#1a2029;
+    --grid:#232b37;
+    --text:#c7d0da;
+    --muted:#6b7684;
+    --gold:#d4af37;
+    --gold-dim:#8a7229;
+    --red:#ef4444;
+    --green:#22c55e;
+    --orange:#f59e0b;
+    --cyan:#22d3ee;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    padding-bottom:3rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ===== HEADER ===== */
+  header{
+    padding:1.5rem 1.25rem 1rem;
+    border-bottom:1px solid var(--grid);
+    position:sticky; top:0; z-index:10;
+    background:rgba(10,14,20,0.92);
+    backdrop-filter:blur(10px);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    color:var(--gold-dim);
+    text-transform:uppercase;
+    margin-bottom:0.35rem;
+  }
+  h1{
+    font-family:'JetBrains Mono',monospace;
+    font-size:1.35rem;
+    font-weight:700;
+    color:var(--gold);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{
+    font-size:0.8rem;
+    color:var(--muted);
+    margin-top:0.25rem;
+  }
+
+  /* ===== DIRECTION TOGGLE ===== */
+  .toggle-row{
+    display:flex;
+    gap:0.5rem;
+    margin-top:1rem;
+  }
+  .toggle-btn{
+    flex:1;
+    padding:0.65rem;
+    border-radius:10px;
+    border:1px solid var(--grid);
+    background:var(--card);
+    color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+    cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .toggle-btn.active-sell{
+    border-color:var(--red);
+    background:rgba(239,68,68,0.12);
+    color:var(--red);
+  }
+  .toggle-btn.active-buy{
+    border-color:var(--green);
+    background:rgba(34,197,94,0.12);
+    color:var(--green);
+  }
+
+  /* ===== BREAKER GAUGE (signature element) ===== */
+  .gauge-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:2rem 1rem 1.5rem;
+  }
+  .gauge{
+    position:relative;
+    width:200px;
+    height:200px;
+  }
+  .gauge svg{ transform:rotate(-90deg); width:100%; height:100%; }
+  .gauge-track{ fill:none; stroke:var(--grid); stroke-width:10; }
+  .gauge-fill{
+    fill:none;
+    stroke-width:10;
+    stroke-linecap:round;
+    transition:stroke-dashoffset 0.5s cubic-bezier(0.65,0,0.35,1), stroke 0.4s ease;
+  }
+  .gauge-center{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+  }
+  .gauge-pct{
+    font-family:'JetBrains Mono',monospace;
+    font-size:2.1rem;
+    font-weight:800;
+    line-height:1;
+  }
+  .gauge-status{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    font-weight:700;
+    letter-spacing:0.14em;
+    margin-top:0.5rem;
+    padding:0.3rem 0.75rem;
+    border-radius:999px;
+    border:1px solid currentColor;
+  }
+  .gauge-caption{
+    margin-top:1rem;
+    font-size:0.78rem;
+    color:var(--muted);
+    text-align:center;
+    max-width:260px;
+    line-height:1.5;
+  }
+
+  /* ===== SECTIONS ===== */
+  .sections{ padding:0 1.25rem; }
+  .section{ margin-bottom:1.4rem; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:0.6rem;
+    margin-bottom:0.6rem;
+  }
+  .section-tf{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:800;
+    font-size:0.95rem;
+    color:var(--gold);
+    min-width:2.6rem;
+  }
+  .section-title{
+    font-size:0.78rem;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text);
+  }
+  .section-line{
+    flex:1;
+    height:1px;
+    background:var(--grid);
+  }
+
+  .item{
+    display:flex;
+    align-items:flex-start;
+    gap:0.8rem;
+    padding:0.85rem 0.9rem;
+    border-radius:12px;
+    background:var(--card);
+    border:1px solid var(--grid);
+    margin-bottom:0.55rem;
+    cursor:pointer;
+    transition:all 0.18s ease;
+  }
+  .item.checked{
+    background:var(--card-active);
+    border-color:var(--gold-dim);
+  }
+  .checkbox{
+    flex-shrink:0;
+    width:22px; height:22px;
+    border-radius:6px;
+    border:2px solid var(--grid);
+    margin-top:0.1rem;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.18s ease;
+  }
+  .item.checked .checkbox{
+    background:var(--gold);
+    border-color:var(--gold);
+  }
+  .checkbox svg{
+    width:13px; height:13px;
+    opacity:0;
+    transition:opacity 0.15s ease;
+  }
+  .item.checked .checkbox svg{ opacity:1; }
+  .item-text{
+    font-size:0.87rem;
+    line-height:1.42;
+    color:var(--text);
+  }
+  .item.checked .item-text{ color:var(--text); }
+  .item-text b{ color:var(--gold); font-weight:600; }
+
+  /* ===== SESSION INFO ===== */
+  .session-card{
+    margin:0 1.25rem 1.4rem;
+    padding:0.9rem 1rem;
+    border-radius:12px;
+    background:var(--panel);
+    border:1px solid var(--grid);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+  }
+  .session-card .label{ color:var(--muted); }
+  .session-card .val{ font-weight:700; }
+  .session-ok{ color:var(--green); }
+  .session-warn{ color:var(--orange); }
+
+  /* ===== FOOTER ACTIONS ===== */
+  .actions{
+    padding:0.5rem 1.25rem 0;
+    display:flex;
+    gap:0.6rem;
+  }
+  .btn{
+    flex:1;
+    padding:0.85rem;
+    border-radius:12px;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-reset{
+    background:transparent;
+    border:1px solid var(--grid);
+    color:var(--muted);
+  }
+  .btn-reset:active{ background:var(--card); }
+
+  .footnote{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.68rem;
+    padding:1.5rem 1.5rem 0;
+    line-height:1.5;
+  }
+
+  @media (max-width:360px){
+    .gauge{ width:170px; height:170px; }
+    .gauge-pct{ font-size:1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">XAUUSD · Supertrend + BigBeluga</div>
+  <h1>Pre-Entry Checklist</h1>
+  <div class="subtitle" id="dateLine">—</div>
+  <div class="toggle-row">
+    <button class="toggle-btn" id="btnSell" onclick="setDirection('sell')">SELL SETUP</button>
+    <button class="toggle-btn" id="btnBuy" onclick="setDirection('buy')">BUY SETUP</button>
+  </div>
+</header>
+
+<div class="gauge-wrap">
+  <div class="gauge">
+    <svg viewBox="0 0 100 100">
+      <circle class="gauge-track" cx="50" cy="50" r="42"></circle>
+      <circle class="gauge-fill" id="gaugeFill" cx="50" cy="50" r="42"></circle>
+    </svg>
+    <div class="gauge-center">
+      <div class="gauge-pct mono" id="gaugePct">0%</div>
+      <div class="gauge-status mono" id="gaugeStatus">NO TRADE</div>
+    </div>
+  </div>
+  <div class="gauge-caption" id="gaugeCaption">Semua syarat harus checklist sebelum entry. Belum lengkap = tunggu.</div>
+</div>
+
+<div class="session-card">
+  <span class="label">SESI WIB SEKARANG</span>
+  <span class="val mono" id="sessionVal">—</span>
+</div>
+
+<div class="sections" id="checklist"></div>
+
+<div class="actions">
+  <button class="btn btn-reset" onclick="resetChecklist()">Reset Checklist</button>
+</div>
+
+<div class="footnote">Tool bantu disiplin entry — bukan sinyal otomatis. Keputusan akhir tetap di tangan kamu.</div>
+
+<script>
+const ITEMS = [
+  { tf: "H4", title: "BIAS", color:"#ef4444", data: [
+      { id:"h4_supertrend", sell:"Supertrend H4 (10,3) arah <b>merah / bearish</b>", buy:"Supertrend H4 (10,3) arah <b>hijau / bullish</b>" },
+      { id:"h4_zone", sell:"Harga berada <b>di bawah</b> zona Resistance BigBeluga H4", buy:"Harga berada <b>di atas</b> zona Support BigBeluga H4" },
+  ]},
+  { tf: "H1", title: "STRUKTUR", color:"#f59e0b", data: [
+      { id:"h1_zone", sell:"Harga sudah <b>rally naik</b> mendekati/masuk zona Resistance BigBeluga", buy:"Harga sudah <b>turun</b> mendekati/masuk zona Support BigBeluga" },
+      { id:"h1_lastbreak", sell:"Dashboard <b>Last Break</b> searah bearish, atau ada retest jelas kalau bullish", buy:"Dashboard <b>Last Break</b> searah bullish, atau ada retest jelas kalau bearish" },
+  ]},
+  { tf: "M15", title: "TRIGGER ENTRY", color:"#d4af37", data: [
+      { id:"m15_flip", sell:"Supertrend M15 sudah <b>flip merah</b> di dalam/dekat zona resistance", buy:"Supertrend M15 sudah <b>flip hijau</b> di dalam/dekat zona support" },
+      { id:"m15_close", sell:"Sinyal muncul di <b>candle M15 yang sudah close</b>, bukan candle berjalan", buy:"Sinyal muncul di <b>candle M15 yang sudah close</b>, bukan candle berjalan" },
+      { id:"m15_break", sell:"Label <b>&lt; Break</b> muncul searah bias (opsional tapi kuat)", buy:"Label <b>&lt; Break</b> muncul searah bias (opsional tapi kuat)" },
+  ]},
+  { tf: "RISK", title: "SESI & DISIPLIN", color:"#22d3ee", data: [
+      { id:"risk_session", sell:"Sekarang dalam jam <b>08:00–12:00 WIB</b>", buy:"Sekarang dalam jam <b>08:00–12:00 WIB</b>" },
+      { id:"risk_maxtrade", sell:"Belum melebihi <b>3 trade hari ini</b>", buy:"Belum melebihi <b>3 trade hari ini</b>" },
+      { id:"risk_emotion", sell:"Kondisi emosi tenang — <b>tidak</b> dalam status revenge/balas dendam", buy:"Kondisi emosi tenang — <b>tidak</b> dalam status revenge/balas dendam" },
+      { id:"risk_sl", sell:"SL & TP1 (R:R 1:1) sudah ditentukan di structure, bukan angka bulat", buy:"SL & TP1 (R:R 1:1) sudah ditentukan di structure, bukan angka bulat" },
+  ]},
+];
+
+const CIRC = 2 * Math.PI * 42;
+let direction = localStorage.getItem("checklist_direction") || "sell";
+let today = new Date().toISOString().slice(0,10);
+
+function storageKey(){ return "checklist_state_" + today + "_" + direction; }
+
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(storageKey())) || {}; }
+  catch(e){ return {}; }
+}
+function saveState(state){
+  localStorage.setItem(storageKey(), JSON.stringify(state));
+  localStorage.setItem("checklist_direction", direction);
+}
+
+function setDirection(dir){
+  direction = dir;
+  render();
+}
+
+function render(){
+  document.getElementById("btnSell").className = "toggle-btn" + (direction==="sell" ? " active-sell" : "");
+  document.getElementById("btnBuy").className = "toggle-btn" + (direction==="buy" ? " active-buy" : "");
+
+  const state = loadState();
+  const container = document.getElementById("checklist");
+  container.innerHTML = "";
+
+  let total = 0, checked = 0;
+
+  ITEMS.forEach(section => {
+    const sec = document.createElement("div");
+    sec.className = "section";
+    sec.innerHTML = `<div class="section-head">
+        <span class="section-tf mono" style="color:${section.color}">${section.tf}</span>
+        <span class="section-title">${section.title}</span>
+        <span class="section-line"></span>
+      </div>`;
+    const list = document.createElement("div");
+
+    section.data.forEach(entry => {
+      total++;
+      const isChecked = !!state[entry.id];
+      if(isChecked) checked++;
+      const row = document.createElement("div");
+      row.className = "item" + (isChecked ? " checked" : "");
+      row.onclick = () => {
+        const s = loadState();
+        s[entry.id] = !s[entry.id];
+        saveState(s);
+        render();
+      };
+      row.innerHTML = `
+        <div class="checkbox">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#0a0e14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="item-text">${direction === "sell" ? entry.sell : entry.buy}</div>
+      `;
+      list.appendChild(row);
+    });
+    sec.appendChild(list);
+    container.appendChild(sec);
+  });
+
+  const pct = total ? Math.round((checked/total)*100) : 0;
+  const fill = document.getElementById("gaugeFill");
+  const offset = CIRC - (CIRC * pct / 100);
+  fill.style.strokeDasharray = CIRC;
+  fill.style.strokeDashoffset = offset;
+
+  let color, statusText, caption;
+  if(pct === 100){
+    color = "#22c55e"; statusText = "READY " + (direction==="sell" ? "SELL" : "BUY");
+    caption = "Semua syarat terpenuhi. Eksekusi sesuai rencana SL/TP.";
+  } else if(pct >= 60){
+    color = "#f59e0b"; statusText = "HAMPIR SIAP";
+    caption = "Masih ada syarat belum terpenuhi. Jangan buru-buru entry.";
+  } else {
+    color = "#ef4444"; statusText = "NO TRADE";
+    caption = "Syarat belum cukup. Tunggu konfirmasi lanjutan.";
+  }
+  fill.style.stroke = color;
+  document.getElementById("gaugePct").style.color = color;
+  document.getElementById("gaugePct").textContent = pct + "%";
+  const statusEl = document.getElementById("gaugeStatus");
+  statusEl.textContent = statusText;
+  statusEl.style.color = color;
+  document.getElementById("gaugeCaption").textContent = caption;
+
+  updateSession();
+}
+
+function updateSession(){
+  const now = new Date();
+  const wibHour = (now.getUTCHours() + 7) % 24;
+  const inSession = wibHour >= 8 && wibHour < 12;
+  const el = document.getElementById("sessionVal");
+  const hh = String(wibHour).padStart(2,"0");
+  const mm = String(now.getUTCMinutes()).padStart(2,"0");
+  el.textContent = `${hh}:${mm} WIB — ` + (inSession ? "DALAM SESI" : "LUAR SESI");
+  el.className = "val mono " + (inSession ? "session-ok" : "session-warn");
+}
+
+function resetChecklist(){
+  localStorage.removeItem(storageKey());
+  render();
+}
+
+function updateDate(){
+  const now = new Date();
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  document.getElementById("dateLine").textContent = now.toLocaleDateString('id-ID', opts);
+}
+
+updateDate();
+render();
+setInterval(updateSession, 30000);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
